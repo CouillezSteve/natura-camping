@@ -1,0 +1,30 @@
+
+PHOTO: id_photo, url, texte_alternatif, categorie
+ILLUSTRER, 01 PHOTO, 0N TYPE_HEBERGEMENT
+TYPE_HEBERGEMENT: id_type, nom, description, capacite_max, animaux_acceptes
+TARIFER, 11 TARIF, 1N TYPE_HEBERGEMENT
+TARIF: id_tarif, date_debut, date_fin, prix_nuit
+
+:
+:
+APPARTENIR, 11 HEBERGEMENT, 1N TYPE_HEBERGEMENT
+:
+ARTICLE: id_article, titre, contenu, categorie, date_publication
+
+UTILISATEUR: id_utilisateur, prenom, nom, email, mot_de_passe, telephone, role, date_creation
+EFFECTUER, 11 RESERVATION, 0N UTILISATEUR
+HEBERGEMENT: id_hebergement, numero
+CONCERNER, 11 RESERVATION, 0N HEBERGEMENT
+MESSAGE_CONTACT: id_message, nom, email, message, traite, date_envoi
+
+REDIGER, 11 AVIS, 0N UTILISATEUR
+RESERVATION: id_reservation, date_arrivee, date_depart, nb_personnes, statut, prix_total, date_creation
+UTILISER, 01 RESERVATION, 0N CODE_PROMO
+CODE_PROMO: id_code_promo, code, pourcentage, date_fin
+:
+
+AVIS: id_avis, note, commentaire, valide, date_creation
+CHOISIR, 0N RESERVATION, 0N OPTION_SEJOUR: quantite
+OPTION_SEJOUR: id_option, nom, prix
+REGLER, 11 PAIEMENT, 0N RESERVATION
+PAIEMENT: id_paiement, montant, moyen, reference, statut, date_paiement
